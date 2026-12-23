@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Project Portfolio</title>
+
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0f172a;
+}
+
+body.light-mode {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.glass {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+body.light-mode .glass {
+  background: rgba(255,255,255,0.85);
+  border-color: rgba(15,23,42,0.1);
+}
+
+body.light-mode .text-slate-300,
+body.light-mode .text-slate-400 {
+  color: #475569;
+}
+
+body.light-mode .bg-slate-800 {
+  background-color: #e2e8f0;
+}
+
+body.light-mode .border-slate-700 {
+  border-color: #cbd5e1;
+}
+
+body.light-mode .bg-slate-700 {
+  background-color: #cbd5e1;
+  color: #0f172a;
+}
+
+.theme-switch-track {
+  display: inline-flex;
+  width: 2rem;
+  height: 1.125rem;
+  align-items: center;
+  border-radius: 9999px;
+  background: #475569;
+  padding: 2px;
+  transition: background .2s ease;
+}
+
+.theme-switch-thumb {
+  width: .75rem;
+  height: .75rem;
+  border-radius: 9999px;
+  background: white;
+  transition: transform .2s ease;
+}
+
+body.light-mode .theme-switch-track {
+  background: #0891b2;
+}
+
+body.light-mode .theme-switch-thumb {
+  transform: translateX(16px);
+}
+
+body.light-mode #themeToggle {
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+.modal-backdrop {
+  background: rgba(0,0,0,0.85);
+}
+
+.project-card img {
+  transition: transform .4s ease;
+}
+
+.project-card:hover img {
+  transform: scale(1.08);
+}
+
+.fade-in {
+  animation: fadeIn .3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+</style>
+</head>
+
+<body class="text-white min-h-screen">
+
+<!-- NAVBAR -->
+<header class="fixed top-0 left-0 right-0 z-50 glass">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <h1 class="text-2xl font-bold tracking-wide">
+      Edrian About
+    </h1>
+
+    <div class="flex items-center gap-4">
+      <nav class="hidden md:flex gap-8">
+        <a href="#hero" class="hover:text-cyan-400 transition">Home</a>
+        <a href="#gallery" class="hover:text-cyan-400 transition">Portfolio</a>
+        <a href="#addWork" class="hover:text-cyan-400 transition">Add Work</a>
+      </nav>
+
+      <button id="themeToggle" type="button" role="switch"
+        aria-label="Light mode" aria-checked="false"
+        class="flex items-center gap-2 rounded-full border border-slate-500 px-3 py-2 text-sm transition hover:border-cyan-400">
+        <span id="themeLabel">Dark Mode</span>
+        <span class="theme-switch-track" aria-hidden="true">
+          <span class="theme-switch-thumb"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero" class="pt-32 pb-20 px-6">
+  <div class="max-w-6xl mx-auto text-center">
+    <span class="uppercase tracking-[.3em] text-cyan-400 text-sm">
+      Creative Technologist • Digital Artist • Web Designer
+    </span>
+
+    <h2 class="text-5xl md:text-7xl font-extrabold mt-4">
+      Building Digital Experiences &
+      Visual Stories
+    </h2>
+
+    <p class="max-w-3xl mx-auto text-slate-300 mt-6 text-lg">
+      I create interactive web experiences, digital artworks, and modern
+      landing pages that blend creativity with technology.
+    </p>
+
+    <a href="#gallery"
+      class="inline-block mt-8 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold px-8 py-3 rounded-xl transition">
+      View Projects
+    </a>
+  </div>
+</section>
+
+<!-- ADD PROJECT -->
+<section id="addWork" class="px-6 pb-16">
+  <div class="max-w-3xl mx-auto glass rounded-3xl p-8">
+
+    <button id="toggleForm"
+      class="w-full bg-cyan-500 text-slate-950 font-bold py-3 rounded-xl hover:bg-cyan-400 transition">
+      + Add New Work
+    </button>
+
+    <form id="projectForm" class="hidden mt-8 space-y-4">
+
+      <input
+        type="text"
+        id="title"
+        placeholder="Project Title"
+        required
+        class="w-full p-3 rounded-xl bg-slate-800 border border-slate-700 outline-none"/>
+
+      <select
+        id="category"
+        class="w-full p-3 rounded-xl bg-slate-800 border border-slate-700">
+        <option>Digital Art</option>
+        <option>Web Landing Page</option>
+      </select>
+
+      <input
+        type="url"
+        id="imageUrl"
+        placeholder="Image URL (optional)"
+        class="w-full p-3 rounded-xl bg-slate-800 border border-slate-700"/>
+
+      <div>
+        <label class="block text-sm mb-2 text-slate-300">
+          Or Upload Image
+        </label>
+        <input
+          type="file"
+          id="imageUpload"
+          accept="image/*"
+          class="w-full"/>
+      </div>
+
+      <textarea
+        id="description"
+        placeholder="Project Description or Live Link Details"
+        rows="4"
+        class="w-full p-3 rounded-xl bg-slate-800 border border-slate-700"></textarea>
+
+      <input
+        type="url"
+        id="liveLink"
+        placeholder="Live Link (optional)"
+        class="w-full p-3 rounded-xl bg-slate-800 border border-slate-700"/>
+
+      <button
+        type="submit"
+        class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-3 rounded-xl transition">
+        Save Project
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- FILTER BUTTONS -->
+<section class="px-6">
+  <div class="max-w-7xl mx-auto flex flex-wrap justify-center gap-3">
+    <button class="filter-btn bg-cyan-500 text-slate-950 px-5 py-2 rounded-xl font-semibold"
+      data-filter="All">All</button>
+
+    <button class="filter-btn glass px-5 py-2 rounded-xl"
+      data-filter="Digital Art">Digital Art</button>
+
+    <button class="filter-btn glass px-5 py-2 rounded-xl"
+      data-filter="Web Landing Page">Web Landing Page</button>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="py-16 px-6">
+  <div
+    id="galleryGrid"
+    class="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+  </div>
+</section>
+
+<!-- MODAL -->
+<div
+  id="modal"
+  class="hidden fixed inset-0 z-50 modal-backdrop items-center justify-center p-4">
+
+  <div class="glass max-w-3xl w-full rounded-3xl overflow-hidden">
+
+    <img id="modalImage"
+      class="w-full h-[300px] md:h-[450px] object-cover" />
+
+    <div class="p-6">
+      <span id="modalCategory"
+        class="inline-block px-4 py-1 rounded-full bg-cyan-500 text-slate-950 font-semibold mb-4">
+      </span>
+
+      <h3 id="modalTitle" class="text-3xl font-bold mb-3"></h3>
+
+      <p id="modalDescription"
+        class="text-slate-300 mb-6"></p>
+
+      <div class="flex gap-3">
+        <a
+          id="modalLink"
+          target="_blank"
+          class="px-5 py-3 rounded-xl bg-emerald-500 text-slate-950 font-semibold">
+          Visit Project
+        </a>
+
+        <button
+          id="closeModal"
+          class="px-5 py-3 rounded-xl bg-slate-700">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "portfolioProjects";
+const THEME_STORAGE_KEY = "portfolioTheme";
+
+const themeToggle = document.getElementById("themeToggle");
+const themeLabel = document.getElementById("themeLabel");
+
+function setTheme(isLight) {
+document.body.classList.toggle("light-mode", isLight);
+themeToggle.setAttribute("aria-checked", String(isLight));
+themeLabel.textContent = isLight ? "Light Mode" : "Dark Mode";
+}
+
+setTheme(localStorage.getItem(THEME_STORAGE_KEY) === "light");
+
+themeToggle.addEventListener("click", () => {
+const isLight = !document.body.classList.contains("light-mode");
+setTheme(isLight);
+localStorage.setItem(THEME_STORAGE_KEY, isLight ? "light" : "dark");
+});
+
+/* SAMPLE DATA */
+const sampleProjects = [
+{
+title: "Dreamscape Illustration",
+category: "Digital Art",
+image:
+"https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1200&q=80",
+description:
+"Experimental digital artwork exploring surreal colors and futuristic landscapes.",
+liveLink: ""
+},
+{
+title: "Coffee Landing Page",
+category: "Web Landing Page",
+image:
+"https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80",
+description:
+"Modern responsive landing page concept for an artisan coffee brand.",
+liveLink: "https://example.com"
+}
+];
+
+/* LOAD PROJECTS */
+let projects =
+JSON.parse(localStorage.getItem(STORAGE_KEY)) || sampleProjects;
+
+function saveProjects() {
+localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+}
+
+/* RENDER */
+let activeFilter = "All";
+
+function setActiveFilter(filter) {
+activeFilter = filter;
+
+document.querySelectorAll(".filter-btn")
+.forEach(btn => {
+const isActive = btn.dataset.filter === filter;
+
+btn.classList.toggle("bg-cyan-500", isActive);
+btn.classList.toggle("text-slate-950", isActive);
+btn.classList.toggle("glass", !isActive);
+});
+}
+
+function renderGallery(filter = "All") {
+const gallery = document.getElementById("galleryGrid");
+
+gallery.innerHTML = "";
+
+const filtered =
+filter === "All"
+? projects
+: projects.filter(project => project.category === filter);
+
+filtered.forEach(project => {
+
+const card = document.createElement("div");
+
+card.className =
+"project-card glass rounded-3xl overflow-hidden cursor-pointer fade-in hover:-translate-y-2 transition";
+
+card.innerHTML = `
+<img src="${project.image}" 
+class="h-60 w-full object-cover"/>
+
+<div class="p-5">
+<div class="flex items-start justify-between gap-3">
+<div class="text-cyan-400 text-sm mb-2">
+${project.category}
+</div>
+
+<button type="button"
+class="delete-project shrink-0 rounded-lg bg-red-500/20 px-3 py-1 text-xs font-semibold text-red-300 hover:bg-red-500 hover:text-white transition">
+Delete
+</button>
+</div>
+
+<h3 class="text-xl font-bold mb-2">
+${project.title}
+</h3>
+
+<p class="text-slate-400 text-sm">
+${project.description.substring(0,80)}...
+</p>
+</div>
+`;
+
+card.addEventListener("click", () => openModal(project));
+
+card.querySelector(".delete-project")
+.addEventListener("click", event => {
+event.stopPropagation();
+
+const projectIndex = projects.indexOf(project);
+
+if (projectIndex !== -1) {
+projects.splice(projectIndex, 1);
+saveProjects();
+renderGallery(activeFilter);
+}
+});
+
+gallery.appendChild(card);
+});
+}
+
+/* MODAL */
+function openModal(project) {
+
+document.getElementById("modal").classList.remove("hidden");
+document.getElementById("modal").classList.add("flex");
+
+document.getElementById("modalTitle").textContent =
+project.title;
+
+document.getElementById("modalCategory").textContent =
+project.category;
+
+document.getElementById("modalDescription").textContent =
+project.description;
+
+document.getElementById("modalImage").src =
+project.image;
+
+const link = document.getElementById("modalLink");
+
+if(project.liveLink){
+link.href = project.liveLink;
+link.style.display = "inline-block";
+}else{
+link.style.display = "none";
+}
+}
+
+document.getElementById("closeModal")
+.addEventListener("click", () => {
+document.getElementById("modal")
+.classList.add("hidden");
+
+document.getElementById("modal")
+.classList.remove("flex");
+});
+
+/* FILTERS */
+document.querySelectorAll(".filter-btn")
+.forEach(btn => {
+
+btn.addEventListener("click", () => {
+setActiveFilter(btn.dataset.filter);
+renderGallery(activeFilter);
+});
+});
+
+/* FORM TOGGLE */
+document.getElementById("toggleForm")
+.addEventListener("click", () => {
+document.getElementById("projectForm")
+.classList.toggle("hidden");
+});
+
+/* IMAGE UPLOAD */
+let uploadedImage = "";
+
+document.getElementById("imageUpload")
+.addEventListener("change", e => {
+
+const file = e.target.files[0];
+
+if(!file) return;
+
+const reader = new FileReader();
+
+reader.onload = function(event){
+uploadedImage = event.target.result;
+};
+
+reader.readAsDataURL(file);
+});
+
+/* ADD PROJECT */
+document.getElementById("projectForm")
+.addEventListener("submit", e => {
+
+e.preventDefault();
+
+const title =
+document.getElementById("title").value;
+
+const category =
+document.getElementById("category").value;
+
+const imageUrl =
+document.getElementById("imageUrl").value;
+
+const description =
+document.getElementById("description").value;
+
+const liveLink =
+document.getElementById("liveLink").value;
+
+const project = {
+title,
+category,
+image: imageUrl || uploadedImage,
+description,
+liveLink
+};
+
+if(!project.image){
+alert("Please provide an image URL or upload an image.");
+return;
+}
+
+projects.unshift(project);
+
+saveProjects();
+setActiveFilter("All");
+renderGallery(activeFilter);
+
+e.target.reset();
+uploadedImage = "";
+
+alert("Project successfully added!");
+});
+
+/* INIT */
+renderGallery();
+</script>
+
+</body>
+</html>
