@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kape Cloud | Specialty Coffee</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F8F3EA',
+            espresso: '#3D2B1F',
+            terracotta: '#C96A4A',
+            sand: '#E9DDCC'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-cream text-espresso">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-sand">
+    <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <h1 class="text-2xl font-bold tracking-wide">
+        Kape Cloud
+      </h1>
+
+      <div class="hidden md:flex gap-8 font-medium">
+        <a href="#home" class="hover:text-terracotta transition">Home</a>
+        <a href="#menu" class="hover:text-terracotta transition">Menu</a>
+        <a href="#about" class="hover:text-terracotta transition">About</a>
+      </div>
+
+      <a href="#menu"
+         class="bg-terracotta text-white px-5 py-2 rounded-full hover:opacity-90 transition">
+        Order Now
+      </a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="min-h-[85vh] flex items-center">
+    <div class="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-12 items-center">
+
+      <div>
+        <span class="uppercase tracking-[0.3em] text-terracotta font-semibold text-sm">
+          Specialty Coffee
+        </span>
+
+        <h2 class="mt-5 text-5xl md:text-7xl font-extrabold leading-tight">
+          Brewed Above
+          <span class="text-terracotta">the Clouds.</span>
+        </h2>
+
+        <p class="mt-6 text-lg text-gray-700 max-w-xl">
+          Experience handcrafted coffee made from carefully sourced beans,
+          blended with creativity and served with comfort in every cup.
+        </p>
+
+        <div class="mt-8 flex gap-4 flex-wrap">
+          <a href="#menu"
+             class="bg-terracotta text-white px-8 py-4 rounded-full font-semibold hover:scale-105 transition">
+            Order Now
+          </a>
+
+          <a href="#about"
+             class="border-2 border-espresso px-8 py-4 rounded-full font-semibold hover:bg-espresso hover:text-white transition">
+            Learn More
+          </a>
+        </div>
+      </div>
+
+      <div class="flex justify-center">
+        <div class="w-80 h-80 md:w-96 md:h-96 rounded-full bg-gradient-to-br from-sand to-terracotta shadow-2xl flex items-center justify-center">
+          <div class="text-center">
+            <div class="text-8xl">☕</div>
+            <p class="mt-4 font-semibold text-white text-xl">
+              Kape Cloud Signature
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section id="menu" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="text-center mb-16">
+        <h3 class="text-4xl font-bold">
+          Our Iced Latte Collection
+        </h3>
+        <p class="mt-4 text-gray-600">
+          Crafted for coffee lovers who enjoy smooth, refreshing flavors.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <!-- Card 1 -->
+        <div class="bg-cream rounded-3xl p-8 shadow-lg hover:-translate-y-2 transition">
+          <div class="text-5xl mb-4">🧊</div>
+          <h4 class="text-2xl font-bold mb-3">
+            Classic Iced Latte
+          </h4>
+          <p class="text-gray-700 mb-5">
+            Rich espresso poured over ice with silky milk for the perfect
+            everyday refreshment.
+          </p>
+          <span class="text-terracotta font-bold text-xl">
+            ₱165
+          </span>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-cream rounded-3xl p-8 shadow-lg hover:-translate-y-2 transition">
+          <div class="text-5xl mb-4">🍯</div>
+          <h4 class="text-2xl font-bold mb-3">
+            Honey Oat Iced Latte
+          </h4>
+          <p class="text-gray-700 mb-5">
+            Smooth espresso paired with oat milk and natural honey sweetness.
+          </p>
+          <span class="text-terracotta font-bold text-xl">
+            ₱185
+          </span>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-cream rounded-3xl p-8 shadow-lg hover:-translate-y-2 transition">
+          <div class="text-5xl mb-4">🍫</div>
+          <h4 class="text-2xl font-bold mb-3">
+            Mocha Cloud Latte
+          </h4>
+          <p class="text-gray-700 mb-5">
+            Espresso, chocolate, and milk blended into a creamy iced favorite.
+          </p>
+          <span class="text-terracotta font-bold text-xl">
+            ₱195
+          </span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-20">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+      <h3 class="text-4xl font-bold mb-6">
+        Crafted with Passion
+      </h3>
+
+      <p class="text-lg text-gray-700 leading-relaxed">
+        At Kape Cloud, every cup is thoughtfully brewed using premium beans
+        and modern techniques. Our mission is simple: elevate everyday coffee
+        moments with quality, warmth, and creativity.
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-sand py-8">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col items-center justify-center gap-4">
+      <p class="text-sm text-gray-600 text-center">
+        © 2026 Kape Cloud. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
