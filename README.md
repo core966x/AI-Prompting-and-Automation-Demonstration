@@ -1,6 +1,6 @@
 # Documentation
 
-This folder contains documentation, reference materials, and learning resources related to AI Prompting and Workflow Automation.
+This section contains documentation, reference materials, and learning resources related to AI Prompting and Workflow Automation.
 
 It includes explanations, practical examples, workflow documentation, and supporting materials demonstrating how AI prompting techniques can be applied to automate tasks, improve productivity, and streamline processes using automation platforms.
 
